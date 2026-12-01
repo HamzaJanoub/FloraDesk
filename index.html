@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>FloraDesk — Gestion de Pépinière & Météo Agricole</title>
+</head>
+
+<body class="bg-green-50 min-h-screen">
+
+    <header class="flex items-center h-20 shadow bg-white w-full">
+        <div class="flex items-center">
+            <img class="w-13 m-3 ml-6"
+                 src="assets/image/feuille.png"
+                 alt="Logo FloraDesk">
+
+            <div>
+                <span class="font-bold text-green-700 text-3xl italic">Flora</span>
+                <span class="font-bold text-3xl text-gray-600 italic">Desk</span>
+            </div>
+        </div>
+    </header>
+
+
+    <section class="flex flex-col lg:flex-row items-center justify-between gap-8 m-6 md:m-9">
+
+        <div class="flex items-center gap-4">
+            <img class="w-20 md:w-40" src="assets/image/feuille-de-plante.png" alt="Plante">
+
+            <div class="flex flex-col">
+                <h1 class="font-bold text-3xl md:text-5xl lg:text-7xl text-green-900 italic">
+                    Gestion de votre pépinière
+                </h1>
+
+                <p class="text-lg md:text-2xl mt-4 font-semibold text-green-900">
+                    Suivez votre stock et consultez la météo en un coup d'oeil.
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-[gray-100] rounded-3xl shadow-md shadow-green-300 ring-1 ring-green-300 w-full lg:w-250 h-64 p-6">
+            <h2 class="text-2xl font-bold text-green-900">
+                Météo actuelle
+            </h2>
+
+            <div class="flex items-center gap-4 pt-4 justify-between">
+                <div class="flex">
+                <img class="w-30" src="assets/image/nuageux.png" alt="">
+                <div  class=" text-2xl font-bold mt-3">
+                    <h1 class="mb-4 text-5xl">24° c</h1>
+                    <p>RABAT</p>
+                </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="h-40 w-1 bg-[#78A75A] ">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="44px" width="43px" fill="#78A75A"><path d="M11.5,20q-1.25,0-2.13-0.88T8.5,17h2q0,0.43 0.29,0.71T11.5,18t0.71-0.29Q12.5,17.43 12.5,17t-0.29-0.71T11.5,16H2V14h9.5q1.25,0 2.13,0.88T14.5,17t-0.88,2.13T11.5,20ZM2,10V8H15.5q0.65,0 1.07-0.43T17,6.5T16.58,5.43T15.5,5T14.43,5.43T14,6.5H12q0-1.48 1.01-2.49T15.5,3t2.49,1.01T19,6.5q0,1.47-1.01,2.49T15.5,10H2Zm16.5,8V16q0.65,0 1.08-0.43T20,14.5t-0.42-1.08T18.5,13H2V11H18.5q1.48,0 2.49,1.01T22,14.5t-1.01,2.49T18.5,18Z"/></svg>
+                        <p class="text-2xl">Vent</p>
+                    </div>
+                </div>
+                <div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-3  gap-5 m-6">
+
+        <div class="bg-white p-10 rounded-2xl shadow-md ring-1 ring-green-300 flex items-center gap-4 w-full">
+            <img class="w-35 bg-green-100 ring-1 ring-green-300 p-3 rounded-2xl" src="assets/image/enviroment.png" alt="">
+
+            <div>
+                <h2 class="text-6xl text-green-900 font-bold">87</h2>
+                <p class="text-3xl text-green-900 font-semibold">Références</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-10 rounded-2xl shadow-md ring-1 ring-green-300 flex items-center gap-4 w-full">
+            <img class="w-35 bg-green-100 ring-1 ring-green-300 p-3 rounded-2xl" src="assets/image/depot.png" alt="">
+
+
+            <div>
+                <h2 class="text-6xl text-green-900 font-bold">12</h2>
+                <p class="text-3xl text-green-900 font-semibold">Stock faible</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-10 rounded-2xl shadow-md ring-1 ring-green-300 flex items-center gap-4 w-full">
+            <img class="w-35 bg-green-100 ring-1 ring-green-300 p-3 rounded-2xl" src="assets/image/disponible.png" alt="">
+
+
+            <div>
+                <h2 class="text-6xl text-green-900 font-bold">35</h2>
+                <p class="text-3xl text-green-900 font-semibold">Produits disponibles</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+        
+        <section >
+                <div class=" bg-white  p-4 w-full hover:ring hover: ring-green-800 flex items-center gap-2 rounded-2xl duration-300 shadow">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="34px" width="34px" fill="#666666"><path d="M19.6,21l-6.3-6.3q-0.75,0.6-1.72,0.95T9.5,16q-2.72,0-4.61-1.89Q3,12.23 3,9.5Q3,6.77 4.89,4.89T9.5,3t4.61,1.89T16,9.5q0,1.1-0.35,2.07T14.7,13.3L21,19.6L19.6,21ZM9.5,14q1.88,0 3.19-1.31T14,9.5T12.69,6.31T9.5,5T6.31,6.31T5,9.5t1.31,3.19T9.5,14Z"/></svg>
+                    <input class="outline-none text-2xl  w-full" type="text" placeholder="recherche ...">
+                </div>
+        </section>
+        
+        <section >
+            <div class=" bg-white p-4 w-full hover:ring hover: ring-green-800 flex items-center rounded-2xl duration-300 shadow">
+                <select  class="outline-none text-2xl w-full" name="categorie" id="selectByCategorie">
+                    <option selected disabled hidden value="categorie">select une categorie ...</option>
+                    <option  value="Aromatique">Aromatique</option>
+                    <option  value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option  value="Arbre fruitier">Arbre fruitier</option>
+                    <option  value="Succulente">Succulente</option>
+                    <option  value="Plante ornementale">Plante ornementale</option>
+                </select>
+            </div>
+        </section>
+
+
+
+                <section class="flex w-full">
+                    <div class=" bg-white  p-4 w-full hover:ring hover: ring-green-800 flex items-center rounded-2xl duration-300 shadow">
+                        <select  class="outline-none text-2xl w-100" name="categorie" id="selectByCategorie">
+                            <option selected value="categorie">Nom: A-Z</option>
+                            <option  value="categorie">Nom: Z-A</option>
+                            <option  value="categorie">croissant</option>
+                            <option  value="categorie">decroissant</option>
+                        </select>
+                    </div>
+                </section>
+            
+                <section class="flex right-0">
+                    <button class="bg-green-600 p-4 rounded-2xl text-2xl text-white w-full hover:bg-green-800 hover:ring hover:ring-green-700  duration-200">+ Ajouter une plante</button>
+                </section>
+
+   
+    </section>
+
+    <section class="m-4 md:m-6 bg-white p-3 md:p-4 rounded-3xl shadow-md ring-1 ring-green-300">
+
+        <div class="flex items-center justify-between m-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-green-900">
+                Nos produits
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div class="flex flex-col bg-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg duration-300">
+
+                <div class="w-full h-52 bg-white overflow-hidden flex items-center justify-center">
+                    <img class="w-full h-full object-contain"
+                         src="assets/image/OT-PLO-WS-045-2422-thumb-800x533.jpg"
+                         alt="Yucca plant">
+                </div>
+
+                <div class="p-4">
+
+                    <h3 class="text-2xl font-bold text-green-900">
+                        Yucca plant
+                    </h3>
+
+                    <div class="bg-amber-200 w-fit px-4 py-2 mt-3 rounded-full text-amber-700 ring-1 ring-amber-400">
+                        <p class="text-2xl">Intérieur</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mt-5">
+
+                        <div class="flex items-center flex-wrap gap-2">
+                            <span class="text-2xl font-semibold">Stock : 12 |</span>
+                            <span class="text-2xl font-bold text-green-600">35 DH</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+
+                            <button class="p-2 bg-green-200 rounded-xl hover:ring-2 hover:ring-green-400 duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg"     viewBox="0 0 24 24"     height="34"     width="34"     fill="#48752C">    <path d="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4 0 0.78,0.15T19.05,3.6L20.43,5q0.3 0.27 0.44 0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3Z"/></svg>
+                            </button>
+
+
+                            <button class="p-2 bg-red-200 rounded-xl hover:ring-2 hover:ring-red-400 duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24"  height="34"  width="34"  fill="#8C1A10"> <path d="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9Z"/>
+                                </svg>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="flex flex-col bg-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg duration-300">
+
+                <div class="w-full h-52 bg-white overflow-hidden flex items-center justify-center">
+                    <img class="w-full h-full object-contain" src="assets/image/bf02_1806047.jpg" alt="Plant">
+                </div>
+
+                <div class="p-4">
+                    <h3 class="text-2xl font-bold text-green-900">
+                        Yucca plant
+                    </h3>
+
+                    <div class="bg-amber-200 w-fit px-4 py-2 mt-3 rounded-full text-amber-700 ring-1 ring-amber-400">
+                        <p class="text-2xl">Intérieur</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mt-5">
+                        <div class="flex items-center flex-wrap gap-2">
+                            <span class="text-2xl font-semibold">Stock : 12 |</span>
+                            <span class="text-2xl font-bold text-green-600">35 DH</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+
+                            <button class="p-2 bg-green-200 rounded-xl hover:ring-2 hover:ring-green-400 duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg"     viewBox="0 0 24 24"     height="34"     width="34"     fill="#48752C">    <path d="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4 0 0.78,0.15T19.05,3.6L20.43,5q0.3 0.27 0.44 0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3Z"/></svg>
+                            </button>
+
+
+                            <button class="p-2 bg-red-200 rounded-xl hover:ring-2 hover:ring-red-400 duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24"  height="34"  width="34"  fill="#8C1A10"> <path d="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9Z"/>
+                                </svg>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="flex flex-col bg-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg duration-300">
+
+                <div class="w-full h-52 bg-white overflow-hidden flex items-center justify-center">
+                    <img class="w-full h-full object-contain" src="assets/image/bf02_1806047.jpg" alt="Plant">
+                </div>
+
+                <div class="p-4">
+                    <h3 class="text-2xl font-bold text-green-900">
+                        Yucca plant
+                    </h3>
+
+                    <div class="bg-amber-200 w-fit px-4 py-2 mt-3 rounded-full text-amber-700 ring-1 ring-amber-400">
+                        <p class="text-2xl">Intérieur</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mt-5">
+                        <div class="flex items-center flex-wrap gap-2">
+                            <span class="text-2xl font-semibold">Stock : 12 |</span>
+                            <span class="text-2xl font-bold text-green-600">35 DH</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+
+                            <button class="p-2 bg-green-200 rounded-xl hover:ring-2 hover:ring-green-400 duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg"     viewBox="0 0 24 24"     height="34"     width="34"     fill="#48752C">    <path d="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4 0 0.78,0.15T19.05,3.6L20.43,5q0.3 0.27 0.44 0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3Z"/></svg>
+                            </button>
+
+
+                            <button class="p-2 bg-red-200 rounded-xl hover:ring-2 hover:ring-red-400 duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24"  height="34"  width="34"  fill="#8C1A10"> <path d="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9Z"/>
+                                </svg>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col bg-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg duration-300">
+
+                <div class="w-full h-52 bg-white overflow-hidden flex items-center justify-center">
+                    <img class="w-full h-full object-contain" src="assets/image/bf02_1806047.jpg" alt="Plant">
+                </div>
+
+                <div class="p-4">
+                    <h3 class="text-2xl font-bold text-green-900">
+                        Yucca plant
+                    </h3>
+
+                    <div class="bg-amber-200 w-fit px-4 py-2 mt-3 rounded-full text-amber-700 ring-1 ring-amber-400">
+                        <p class="text-2xl">Intérieur</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mt-5">
+                        <div class="flex items-center flex-wrap gap-2">
+                            <span class="text-2xl font-semibold">Stock : 12 |</span>
+                            <span class="text-2xl font-bold text-green-600">35 DH</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+
+                            <button class="p-2 bg-green-200 rounded-xl hover:ring-2 hover:ring-green-400 duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg"     viewBox="0 0 24 24"     height="34"     width="34"     fill="#48752C">    <path d="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4 0 0.78,0.15T19.05,3.6L20.43,5q0.3 0.27 0.44 0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3Z"/></svg>
+                            </button>
+
+
+                            <button class="p-2 bg-red-200 rounded-xl hover:ring-2 hover:ring-red-400 duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24"  height="34"  width="34"  fill="#8C1A10"> <path d="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9Z"/>
+                                </svg>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="flex flex-col bg-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg duration-300">
+
+                <div class="w-full h-52 bg-white overflow-hidden flex items-center justify-center">
+                    <img class="w-full h-full object-contain" src="assets/image/bnd-xh88818-yue-7197-thumb-800x533.jpg" alt="Plant">
+                </div>
+
+                <div class="p-4">
+                    <h3 class="text-2xl font-bold text-green-900">
+                        Yucca plant
+                    </h3>
+
+                    <div class="bg-amber-200 w-fit px-4 py-2 mt-3 rounded-full text-amber-700 ring-1 ring-amber-400">
+                        <p class="text-2xl">Intérieur</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mt-5">
+                        <div class="flex items-center flex-wrap gap-2">
+                            <span class="text-lg font-semibold">Stock : 12 |</span>
+                            <span class="text-xl font-bold text-green-600">35 DH</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+
+                            <button class="p-2 bg-green-200 rounded-xl hover:ring-2 hover:ring-green-400 duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg"     viewBox="0 0 24 24"     height="34"     width="34"     fill="#48752C">    <path d="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4 0 0.78,0.15T19.05,3.6L20.43,5q0.3 0.27 0.44 0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3Z"/></svg>
+                            </button>
+
+
+                            <button class="p-2 bg-red-200 rounded-xl hover:ring-2 hover:ring-red-400 duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24"  height="34"  width="34"  fill="#8C1A10"> <path d="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9Z"/>
+                                </svg>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+<script type="module" src="./js/data.js" defer ></script>
+
+</body>
+</html>
+
