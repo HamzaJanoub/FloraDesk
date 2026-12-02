@@ -1,15 +1,23 @@
-import { fetchData } from "./data.js";
+import { fetchData } from "./data.js"
+
+const select = document.getElementById('select')
+const inpuut = document.getElementById("inpuut")
 export async function affichage() {
-const plants = await fetchData()
-const planetPlace = document.getElementById('plantsPlace')
-function render (){
-    plants.forEach(value => {
+
+    const plants = await fetchData()
+
+    const planetPlace = document.getElementById('plantsPlace')
+    function render (){
+        planetPlace.innerHTML = ""
+    let filterb = FilterByCategory(plants,select.value)
+        filterb = FilterBySearch(filterb,inpuut.value)
+    filterb.forEach(value => {
         const plante = document.createElement('div')
         plante.innerHTML=`
-                    <div class="flex flex-col bg-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg duration-300">
+            <div class="flex flex-col bg-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg duration-300">
 
                 <div class="w-full h-52 bg-white overflow-hidden flex items-center justify-center">
-                    <img class="w-full h-full object-contain"
+                    <img class="w-full h-full object-cover"
                          src="${value.image}"
                          alt="Yucca plant">
                 </div>
@@ -56,11 +64,24 @@ function render (){
     });
 }
 render()
+
+function FilterByCategory(plantes , category){
+return plantes.filter((data)=>{
+    return category === "tous" || data.category === category
+})
 }
+select.addEventListener('change', render)
+render()
 
+function FilterBySearch(plants , search){
+    return plants.filter((data)=>{
+        return data.name.toLowerCase().includes(search.toLowerCase())
+    })
+}
+inpuut.addEventListener('input',render)
+render()
 
-
-
+}
 
 
 
