@@ -1,2 +1,15 @@
+import { fetchData } from './data.js'
 import {affichage} from'./plants.js'
-affichage()
+import {ajoute} from './ajouter.js'
+import { statistic } from './dashboard.js'
+import { meteo } from './weather.js'
+meteo()
+
+
+async function init() {
+    await fetchData()
+    affichage()
+    ajoute()
+    statistic()
+}
+init()
