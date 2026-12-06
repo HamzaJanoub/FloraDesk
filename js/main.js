@@ -3,7 +3,7 @@ import {affichage} from'./plants.js'
 import {ajoute} from './ajouter.js'
 import { statistic } from './dashboard.js'
 import { meteo } from './weather.js'
-meteo()
+
 
 
 async function init() {
@@ -11,5 +11,7 @@ async function init() {
     affichage()
     ajoute()
     statistic()
+    meteo()
+
 }
 init()

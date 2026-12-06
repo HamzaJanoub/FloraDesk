@@ -23,6 +23,7 @@ export function ajoute(){
     Form.addEventListener('submit', (e)=>{
         e.preventDefault()
 
+
         const plants = JSON.parse(localStorage.getItem('plants')) || []
 
         const newPlant = {
@@ -106,12 +107,35 @@ export function actionCard(){
         localStorage.setItem('plants', JSON.stringify(newData))
 
         render()
-
+        statistic()
         Form.reset()
-        window.location.reload()
         modal.classList.add('hidden')
         idModified = null
     })
 }
-
 actionCard()
+
+export function RegexName(name){
+    const RegexName = /^[a-zA-ZÀ-ÿ\s-]+$/
+    return RegexName.test(name)
+}
+export function RegexSName(Sname){
+    const RegexSName =/^[a-zA-ZÀ-ÿ\s-]+$/
+    return RegexSName.test(Sname)
+
+}
+export function pricee(price){
+    const RegexSName =/^\d{1,3}$/
+    return RegexSName.test(price)
+
+}
+export function quantityy(quantity){
+    const RegexSName =/^\d{1,3}$/
+    return RegexSName.test(quantity)
+
+}
+export function imagee(img){
+    const RegexSName =/^https?:\/\/.+$/i
+    return RegexSName.test(img)
+
+}

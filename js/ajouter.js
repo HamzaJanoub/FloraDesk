@@ -1,4 +1,8 @@
 import { render } from './plants.js'
+import { statistic } from './dashboard.js'
+import { imagee, RegexName,RegexSName ,pricee, quantityy } from './validation.js'
+
+
 
 const closeForm = document.getElementById('closeModal')
 const ajouteBtn = document.getElementById('AjouteBtn')
@@ -6,6 +10,11 @@ const modifierBtn = document.getElementById('btnModifier')
 const submitAjoute = document.getElementById('btnAjoute')
 const modal = document.getElementById('modal')
 const Form = document.getElementById('plantForm')
+const invalidName = document.getElementById('msgInvalideNom')
+const invalidSName = document.getElementById('msgInvalideSNom')
+const InvalideQuantity = document.getElementById('msgInvalideQuantity')
+const InvalidPrice = document.getElementById('msgInvalidePrice')
+const InvalideImage = document.getElementById('msgInvalideImage')
 
 export function ajoute(){
 
@@ -20,7 +29,60 @@ export function ajoute(){
     })
 
     Form.addEventListener('submit', (e)=>{
+
+
         e.preventDefault()
+
+
+                 const name = document.getElementById('plantName')
+                 if(!RegexName(name.value)){
+                     invalidName.classList.remove('hidden')
+                     name.classList.add('ring-red-600')
+                     return
+                 }
+                 invalidName.classList.add('hidden')
+                 name.classList.remove('ring-red-600')
+             
+             
+             
+                 const Sname = document.getElementById('plantSName')
+                 if(!RegexSName(Sname.value)){
+                     invalidSName.classList.remove('hidden')
+                     Sname.classList.add('ring-red-600')
+                     return
+                 }
+                 invalidSName.classList.add('hidden')
+                 Sname.classList.remove('ring-red-600')
+
+                 const price = document.getElementById('plantPrice')
+                 if(!pricee(price.value)){
+                     InvalidPrice.classList.remove('hidden')
+                     price.classList.add('ring-red-600')
+                     return
+                 }
+                 InvalidPrice.classList.add('hidden')
+                 price.classList.remove('ring-red-600')
+
+                 const quantity = document.getElementById('plantQuantité')
+                 if(!quantityy(quantity.value)){
+                    InvalideQuantity.classList.remove('hidden')
+                    quantity.classList.add('ring-red-600')
+                    return
+                 }
+                InvalideQuantity.classList.add('hidden')
+                quantity.classList.remove('ring-red-600')
+
+                 const image = document.getElementById('plantImage')
+                 if(!imagee(image.value)){
+                    InvalideImage.classList.remove('hidden')
+                    image.classList.add('ring-red-600')
+                    return
+                 }
+                InvalideImage.classList.add('hidden')
+                image.classList.remove('ring-red-600')
+
+
+
         const plants = JSON.parse(localStorage.getItem('plants')) || []
 
         const newPlant = {
@@ -37,9 +99,10 @@ export function ajoute(){
         localStorage.setItem('plants', JSON.stringify(plants))
 
         render()
+        statistic()
         Form.reset()
         modal.classList.add('hidden')
-        window.location.reload()
+
     })
 }
 
@@ -72,7 +135,7 @@ export function actionCard(){
         }
 
         if(button.dataset.action === 'supprimer'){
-            const confirmed =confirm('are u dure about that ')
+            const confirmed =confirm('Voulez-vous vraiment supprimer cette plante ?')
             
             if(!confirmed)
                 return
@@ -86,7 +149,8 @@ export function actionCard(){
                     console.log(plants[i])
                     plants.splice(i,1)
                     localStorage.setItem('plants',JSON.stringify(plants))
-                    window.location.reload()
+                    render()
+                    statistic() 
                     return
                 }
                 
@@ -117,10 +181,11 @@ modifierBtn.addEventListener('click', (e)=>{
 
     localStorage.setItem('plants', JSON.stringify(newData))
     render()
+    statistic()
     Form.reset()
     modal.classList.add('hidden')
     idModified = null
-    window.location.reload()
+
 })
 
 actionCard()

@@ -1,5 +1,3 @@
-
-import { render } from "./plants.js ";
 export function statistic(){
     const Références = document.getElementById('reference')
     const plants =JSON.parse( localStorage.getItem('plants')
@@ -16,4 +14,3 @@ export function statistic(){
     const Vfinance = plants.reduce((total,product)=> total + (product.price * product.quantity) , 0)
     finance.textContent = Vfinance + ' DH'
 }
-render()

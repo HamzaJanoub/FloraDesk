@@ -58,7 +58,7 @@
 
                 <div class="text-xl md:text-2xl font-bold">
                     <h1 id="temperature" class="mb-2 text-4xl md:text-5xl">--° c</h1>
-                    <p id="cityName">RABAT</p>
+                    <p id="cityName">-----</p>
                 </div>
             </div>
 
@@ -192,8 +192,11 @@
 
             <form id="plantForm" class="flex flex-col gap-4 m-7 h-full ">
 
-                <input id="plantName" type="text" placeholder="Nom de la plante" class="border p-5 rounded-lg outline-green-600 text-3xl ">
-                <input id="plantSName" type="text" placeholder="Nom scientifique de la plante" class="border p-5 rounded-lg outline-green-600 text-3xl ">
+                
+                <input id="plantName" type="text" placeholder="Nom de la plante" class="ring  p-5 rounded-lg outline-green-600 text-3xl ">
+                <p id="msgInvalideNom" class="text-red-600 text-2xl font-bold hidden">Nom invalide</p>
+                <input id="plantSName" type="text" placeholder="Nom scientifique de la plante" class="ring p-5 rounded-lg outline-green-600 text-3xl ">
+                <p id="msgInvalideSNom" class="text-red-600 text-2xl font-bold hidden">Scientifique nom invalide</p>
                  <select id="plantCategorie"  class="text-gray-500 border p-5 rounded-lg outline-green-600 text-3xl" name="categorie" id="selectByCategorie">
                     <option selected disabled hidden value="tous">choisir une categorie ...</option>
                     <option  value="Aromatique">Aromatique</option>
@@ -202,9 +205,14 @@
                     <option  value="Succulente">Succulente</option>
                     <option  value="Plante ornementale">Plante ornementale</option>
                 </select>
-                <input id="plantPrice" type="number" placeholder="Prix" class="border p-5 rounded-lg outline-green-600 text-3xl">
-                <input id="plantQuantité" type="number" placeholder="Quantité" class="border p-5 rounded-lg outline-green-600 text-3xl">
-                <input id="plantImage" type="url" placeholder="https//example.png...." class="border p-5 rounded-lg outline-green-600 text-3xl">
+                <input id="plantPrice" type="number" placeholder="Prix" class="ring p-5 rounded-lg outline-green-600 text-3xl">
+                    <p id="msgInvalidePrice" class="text-red-600 text-2xl font-bold hidden ">price invalide</p>
+
+                <input id="plantQuantité" type="number" placeholder="Quantité" class="ring p-5 rounded-lg outline-green-600 text-3xl">
+                    <p id="msgInvalideQuantity" class="text-red-600 text-2xl font-bold hidden ">quantity invalide</p>
+
+                <input id="plantImage" type="url" placeholder="https//example.png...." class="ring p-5 rounded-lg outline-green-600 text-3xl">
+                    <p id="msgInvalideImage" class="text-red-600 text-2xl font-bold hidden ">image invalide</p>
                 <button id="btnAjoute" type="submit" class="bg-green-600 text-white p-7 rounded-lg  hover:bg-green-800 duration-200 text-3xl">    Ajouter </button>
                 <button id="btnModifier" type="button" class="bg-blue-600 text-white p-7 rounded-lg hidden hover:bg-blue-800 duration-200 text-3xl">    modifier </button>
 
